@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清 - 谭其骧历史地图</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;color:#ddd;height:100vh;font-family:-apple-system,"PingFang SC",sans-serif;display:flex;flex-direction:column;overflow:hidden;user-select:none}
+header{background:#1a1a1a;border-bottom:1px solid #333;padding:10px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0;z-index:100;flex-wrap:wrap}
+header h1{font-size:15px;color:#e8dcc8;font-weight:600;white-space:nowrap}
+.badge{font-size:11px;color:#888;background:#252525;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.tabs{display:flex;gap:2px;margin-left:8px}
+.tab{padding:6px 16px;font-size:13px;color:#888;background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:inherit;transition:.2s;white-space:nowrap}
+.tab:hover{color:#ccc}
+.tab.active{color:#e8dcc8;border-bottom-color:#c9a96e}
+.tools{margin-left:auto;display:flex;gap:6px;align-items:center}
+.tools button{background:#252525;color:#aaa;border:1px solid #333;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;font-family:inherit}
+.tools button:hover{background:#333;color:#ddd}
+.main{flex:1;position:relative;overflow:hidden}
+.viewer{position:absolute;inset:0;background:#0a0a0a;overflow:hidden}
+.map-layer{position:absolute;cursor:grab}
+.map-layer.grabbing{cursor:grabbing}
+.map-layer img{display:block;pointer-events:none;-webkit-user-drag:none}
+.map-tag{position:absolute;top:12px;left:12px;z-index:50;background:rgba(20,20,20,.92);color:#e8dcc8;padding:6px 14px;border-radius:6px;font-size:13px;border:1px solid #333;pointer-events:none;max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zoom-ui{position:absolute;bottom:16px;right:16px;z-index:50;display:flex;flex-direction:column;gap:4px;align-items:center}
+.zoom-ui button{width:36px;height:36px;border-radius:8px;background:rgba(20,20,20,.92);color:#ccc;border:1px solid #333;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom-ui button:hover{background:#333}
+.zoom-pct{font-size:10px;color:#666;pointer-events:none;font-variant-numeric:tabular-nums}
+.gallery-wrap{position:absolute;inset:0;background:#111;overflow-y:auto;padding:24px;display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+.card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:10px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{border-color:#c9a96e;transform:translateY(-2px)}
+.card img{width:100%;height:190px;object-fit:contain;background:#f5f0e6;display:block}
+.card .name{padding:8px 14px;font-size:13px;color:#e8dcc8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status{background:#1a1a1a;border-top:1px solid #333;padding:4px 16px;font-size:11px;color:#444;text-align:center;flex-shrink:0}
+.err-msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#666;font-size:14px;text-align:center}
+.back-btn{display:none;margin-left:8px;background:#252525;color:#aaa;border:1px solid #333;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12px;font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <h1>清</h1>
+  <span class="badge">谭其骧</span>
+  <select onchange="if(this.value)location.href=this.value" style="margin-left:12px;background:#252525;color:#ccc;border:1px solid #333;border-radius:6px;padding:5px 8px;font-size:12px;font-family:inherit;max-width:160px">
+<option value="">— 切换朝代 —</option>
+<option value="xia_shang.html">夏、商</option>
+<option value="xizhou.html">西周</option>
+<option value="chunqiu.html">春秋</option>
+<option value="zhanguo.html">战国</option>
+<option value="qin.html">秦</option>
+<option value="xihan.html">西汉</option>
+<option value="donghan.html">东汉</option>
+<option value="sanguo.html">三国</option>
+<option value="xijin.html">西晋</option>
+<option value="dongjin.html">东晋十六国</option>
+<option value="nanbeichao.html">南北朝</option>
+<option value="sui.html">隋</option>
+<option value="tang.html">唐</option>
+<option value="wudai.html">五代十国</option>
+<option value="liaosong.html">辽、北宋</option>
+<option value="jinsong.html">金、南宋</option>
+<option value="yuan.html">元</option>
+<option value="ming.html">明</option>
+<option value="qing.html" selected>清</option>
+</select>
+  <div class="tabs">
+    <button class="tab active" id="t0">全图浏览</button>
+    <button class="tab" id="t1">分幅图库</button>
+  </div>
+  <button class="back-btn" id="btnBack">返回图库</button>
+  <div class="tools">
+    <button id="btnFit">适应窗口</button>
+    <button id="btn1x">100%</button>
+  </div>
+</header>
+<div class="main">
+  <div class="viewer" id="viewer">
+    <div class="map-layer" id="mapLayer"><img id="theImg" draggable="false" alt=""></div>
+    <div class="map-tag" id="mapTag">清时期全图（一）.jpg</div>
+    <div class="zoom-ui">
+      <button id="zIn">+</button><div class="zoom-pct" id="zPct">100%</div>
+      <button id="zOut">-</button><button id="zFit">&#x25A1;</button>
+    </div>
+    <div class="err-msg" id="errMsg" style="display:none"></div>
+  </div>
+  <div class="gallery-wrap" id="galleryWrap"><div class="grid" id="grid"></div></div>
+</div>
+<div class="status">滚轮缩放 · 拖拽平移 · 双击放大 · 下拉菜单切换朝代</div>
+<script>
+var MAPS=[{src:'dynasty_maps/qing/01.jpg',name:'清时期全图（一）.jpg'},{src:'dynasty_maps/qing/02.jpg',name:'清时期全图（二）.jpg'},{src:'dynasty_maps/qing/05.jpg',name:'直隶.jpg'},{src:'dynasty_maps/qing/06.jpg',name:'江苏.jpg'},{src:'dynasty_maps/qing/07.jpg',name:'安徽.jpg'},{src:'dynasty_maps/qing/08.jpg',name:'浙江.jpg'},{src:'dynasty_maps/qing/09.jpg',name:'福建.jpg'},{src:'dynasty_maps/qing/10.jpg',name:'江西.jpg'},{src:'dynasty_maps/qing/11.jpg',name:'湖南.jpg'},{src:'dynasty_maps/qing/12.jpg',name:'湖北.jpg'},{src:'dynasty_maps/qing/13.jpg',name:'四川.jpg'},{src:'dynasty_maps/qing/14.jpg',name:'广东.jpg'},{src:'dynasty_maps/qing/15.jpg',name:'广西.jpg'},{src:'dynasty_maps/qing/16.jpg',name:'云南.jpg'},{src:'dynasty_maps/qing/17.jpg',name:'贵州.jpg'},{src:'dynasty_maps/qing/20.jpg',name:'新疆.jpg'},{src:'dynasty_maps/qing/21.jpg',name:'青海.jpg'},{src:'dynasty_maps/qing/22.jpg',name:'西藏.jpg'}];
+var viewer=document.getElementById("viewer"),mapLayer=document.getElementById("mapLayer"),
+    theImg=document.getElementById("theImg"),mapTag=document.getElementById("mapTag"),
+    zPct=document.getElementById("zPct"),errMsg=document.getElementById("errMsg"),
+    galleryWrap=document.getElementById("galleryWrap"),grid=document.getElementById("grid"),
+    t0=document.getElementById("t0"),t1=document.getElementById("t1"),
+    btnBack=document.getElementById("btnBack");
+var s=1,tx=0,ty=0,drag=false,dx0,dy0,tx0,ty0;
+function clamp(v){return Math.max(0.02,Math.min(20,v))}
+function apply(){theImg.style.width=(theImg.naturalWidth*s)+"px";theImg.style.height=(theImg.naturalHeight*s)+"px";mapLayer.style.left=tx+"px";mapLayer.style.top=ty+"px";zPct.textContent=Math.round(s*100)+"%"}
+function fit(){if(!theImg.naturalWidth){theImg.onload=fit;return}var w=viewer.clientWidth,h=viewer.clientHeight,sx=(w-20)/theImg.naturalWidth,sy=(h-20)/theImg.naturalHeight;s=Math.min(sx,sy);tx=(w-theImg.naturalWidth*s)/2;ty=(h-theImg.naturalHeight*s)/2;apply()}
+function reset1(){s=1;tx=0;ty=0;apply()}
+function zoomAt(ns,cx,cy){ns=clamp(ns);var r=ns/s;tx=cx-(cx-tx)*r;ty=cy-(cy-ty)*r;s=ns;apply()}
+function center(){var r=viewer.getBoundingClientRect();return{x:r.width/2,y:r.height/2}}
+function showViewer(){viewer.style.display="block";galleryWrap.style.display="none";btnBack.style.display="none";t0.classList.add("active");t1.classList.remove("active")}
+function showGallery(){viewer.style.display="none";galleryWrap.style.display="block";btnBack.style.display="none";t0.classList.remove("active");t1.classList.add("active")}
+function loadMap(i){var m=MAPS[i];mapTag.textContent=m.name;errMsg.style.display="none";theImg.src=m.src;theImg.onload=function(){errMsg.style.display="none";fit()};theImg.onerror=function(){errMsg.style.display="block";errMsg.textContent="load fail: "+m.src};showViewer();btnBack.style.display="inline-block";t0.classList.remove("active");t1.classList.remove("active")}
+MAPS.forEach(function(m,i){var c=document.createElement("div");c.className="card";c.addEventListener("click",function(){loadMap(i)});var img=document.createElement("img");img.src=m.src;img.alt=m.name;img.loading="lazy";var label=document.createElement("div");label.className="name";label.textContent=m.name;c.appendChild(img);c.appendChild(label);grid.appendChild(c)});
+t0.addEventListener("click",function(){showViewer();loadMap(0)});
+t1.addEventListener("click",showGallery);
+btnBack.addEventListener("click",showGallery);
+document.getElementById("btnFit").addEventListener("click",fit);
+document.getElementById("btn1x").addEventListener("click",reset1);
+document.getElementById("zIn").addEventListener("click",function(){var c=center();zoomAt(s*1.4,c.x,c.y)});
+document.getElementById("zOut").addEventListener("click",function(){var c=center();zoomAt(s/1.4,c.x,c.y)});
+document.getElementById("zFit").addEventListener("click",fit);
+viewer.addEventListener("wheel",function(e){e.preventDefault();var r=viewer.getBoundingClientRect();var cx=e.clientX-r.left,cy=e.clientY-r.top;var f;if(e.ctrlKey||e.metaKey){f=Math.pow(1.01,-e.deltaY)}else{f=e.deltaY<0?1.1:1/1.1}zoomAt(s*f,cx,cy)},{passive:false});
+viewer.addEventListener("dblclick",function(e){var r=viewer.getBoundingClientRect();zoomAt(s>1.5?1:s*2.5,e.clientX-r.left,e.clientY-r.top)});
+viewer.addEventListener("pointerdown",function(e){if(e.button!==0)return;drag=true;dx0=e.clientX;dy0=e.clientY;tx0=tx;ty0=ty;mapLayer.classList.add("grabbing");viewer.setPointerCapture(e.pointerId);e.preventDefault()});
+window.addEventListener("pointermove",function(e){if(!drag)return;tx=tx0+(e.clientX-dx0);ty=ty0+(e.clientY-dy0);apply()});
+window.addEventListener("pointerup",function(){if(drag){drag=false;mapLayer.classList.remove("grabbing")}});
+showViewer();theImg.onload=fit;theImg.onerror=function(){errMsg.style.display="block";errMsg.textContent="load fail"};theImg.src=MAPS[0].src;
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中国历史地图集 - 谭其骧</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0e1117;color:#ddd;font-family:-apple-system,"PingFang SC",sans-serif;min-height:100vh}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:48px 20px;text-align:center;border-bottom:1px solid #1a3a5c}
+.hero h1{font-size:32px;color:#e8dcc8;font-weight:700;letter-spacing:3px;margin-bottom:8px}
+.hero p{font-size:14px;color:#8b949e;max-width:600px;margin:0 auto;line-height:1.6}
+.hero .accent{color:#c9a96e}
+.grid-wrap{padding:32px 20px;max-width:1400px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:12px;overflow:hidden;cursor:pointer;transition:all .25s}
+.card:hover{border-color:#c9a96e;transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.card img{width:100%;height:180px;object-fit:contain;background:#f5f0e6;display:block}
+.card .info{padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+.card .name{font-size:15px;color:#e8dcc8;font-weight:600}
+.card .count{font-size:12px;color:#8b949e;background:#21262d;padding:2px 10px;border-radius:8px}
+.footer{text-align:center;padding:24px;color:#484f58;font-size:12px;border-top:1px solid #21262d;margin-top:32px}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>中国历史地图集</h1>
+  <p>基于谭其骧《中国历史地图集》高清扫描版<br>收录 <span class="accent">19</span> 个历史时期，共 <span class="accent">239</span> 张分幅地图</p>
+</div>
+<div class="grid-wrap">
+  <div class="grid">
+    <div class="card" onclick="location.href='xia_shang.html'">
+      <img src="dynasty_maps/xia_shang/01.jpg" alt="夏、商" loading="lazy">
+      <div class="info">
+        <div class="name">夏、商</div>
+        <div class="count">4 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='xizhou.html'">
+      <img src="dynasty_maps/xizhou/01.jpg" alt="西周" loading="lazy">
+      <div class="info">
+        <div class="name">西周</div>
+        <div class="count">3 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='chunqiu.html'">
+      <img src="dynasty_maps/chunqiu/01.jpg" alt="春秋" loading="lazy">
+      <div class="info">
+        <div class="name">春秋</div>
+        <div class="count">6 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='zhanguo.html'">
+      <img src="dynasty_maps/zhanguo/01.jpg" alt="战国" loading="lazy">
+      <div class="info">
+        <div class="name">战国</div>
+        <div class="count">7 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='qin.html'">
+      <img src="dynasty_maps/qin/01.jpg" alt="秦" loading="lazy">
+      <div class="info">
+        <div class="name">秦</div>
+        <div class="count">5 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='xihan.html'">
+      <img src="dynasty_maps/xihan/01.jpg" alt="西汉" loading="lazy">
+      <div class="info">
+        <div class="name">西汉</div>
+        <div class="count">14 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='donghan.html'">
+      <img src="dynasty_maps/donghan/01.jpg" alt="东汉" loading="lazy">
+      <div class="info">
+        <div class="name">东汉</div>
+        <div class="count">14 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='sanguo.html'">
+      <img src="dynasty_maps/sanguo/01.jpg" alt="三国" loading="lazy">
+      <div class="info">
+        <div class="name">三国</div>
+        <div class="count">16 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='xijin.html'">
+      <img src="dynasty_maps/xijin/01.jpg" alt="西晋" loading="lazy">
+      <div class="info">
+        <div class="name">西晋</div>
+        <div class="count">16 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='dongjin.html'">
+      <img src="dynasty_maps/dongjin/01.jpg" alt="东晋十六国" loading="lazy">
+      <div class="info">
+        <div class="name">东晋十六国</div>
+        <div class="count">7 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='nanbeichao.html'">
+      <img src="dynasty_maps/nanbeichao/01.jpg" alt="南北朝" loading="lazy">
+      <div class="info">
+        <div class="name">南北朝</div>
+        <div class="count">11 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='sui.html'">
+      <img src="dynasty_maps/sui/01.jpg" alt="隋" loading="lazy">
+      <div class="info">
+        <div class="name">隋</div>
+        <div class="count">13 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='tang.html'">
+      <img src="dynasty_maps/tang/01.jpg" alt="唐" loading="lazy">
+      <div class="info">
+        <div class="name">唐</div>
+        <div class="count">26 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='wudai.html'">
+      <img src="dynasty_maps/wudai/01.jpg" alt="五代十国" loading="lazy">
+      <div class="info">
+        <div class="name">五代十国</div>
+        <div class="count">12 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='liaosong.html'">
+      <img src="dynasty_maps/liaosong/01.jpg" alt="辽、北宋" loading="lazy">
+      <div class="info">
+        <div class="name">辽、北宋</div>
+        <div class="count">18 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='jinsong.html'">
+      <img src="dynasty_maps/jinsong/01.jpg" alt="金、南宋" loading="lazy">
+      <div class="info">
+        <div class="name">金、南宋</div>
+        <div class="count">21 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='yuan.html'">
+      <img src="dynasty_maps/yuan/01.jpg" alt="元" loading="lazy">
+      <div class="info">
+        <div class="name">元</div>
+        <div class="count">20 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='ming.html'">
+      <img src="dynasty_maps/ming/01.jpg" alt="明" loading="lazy">
+      <div class="info">
+        <div class="name">明</div>
+        <div class="count">8 张分幅图</div>
+      </div>
+    </div>
+    <div class="card" onclick="location.href='qing.html'">
+      <img src="dynasty_maps/qing/01.jpg" alt="清" loading="lazy">
+      <div class="info">
+        <div class="name">清</div>
+        <div class="count">18 张分幅图</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="footer">地图来源：shamoku.net · 谭其骧《中国历史地图集》</div>
+</body>
+</html>
